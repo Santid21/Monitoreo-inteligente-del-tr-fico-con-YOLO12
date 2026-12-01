@@ -17,6 +17,14 @@ En lugar de clasificar píxeles directamente, el pipeline convierte cada imagen 
 4. Un clasificador de **regresión logística** decide el estado y su confianza.
 5. El estado se usa para repartir el verde en un ciclo de 120 s y emitir alertas.
 
+## Dataset
+
+El dataset tiene **692 imágenes** en tres clases: Fluido (283), Moderado (262) y Congestionado (147). Incluye fotos propias del equipo e imágenes libres de derechos (Unsplash y Wikipedia), con distintos ángulos, horas del día y tipos de vía.
+
+**Descargarlo:** [Dataset en Google Drive](https://drive.google.com/drive/folders/1XP1eai5JUqJllAMED-Op-HaGCkpagMed?usp=drive_link)
+
+La carpeta descargada debe quedar con una subcarpeta por clase (`Fluido`, `Moderado`, `Congestionado`).
+
 ## Resultados (conjunto de prueba, evaluado una sola vez)
 
 | Métrica | Valor |
@@ -39,7 +47,7 @@ En lugar de clasificar píxeles directamente, el pipeline convierte cada imagen 
 ## Cómo ejecutarlo
 
 1. Abrir el notebook en Google Colab con GPU (T4).
-2. Ajustar la ruta del dataset en la sección 1 (carpeta con las imágenes por clase). El dataset no se incluye en el repositorio.
+2. Descargar el dataset desde el enlace de la sección **Dataset** y ajustar la ruta en la sección 1 del notebook (carpeta con las imágenes por clase). El dataset no se incluye en este repositorio.
 3. Ejecutar las celdas en orden. Si Colab se reinicia, poner `RECUPERAR_DESDE_DRIVE = True` para recargar los modelos guardados sin reentrenar.
 4. La sección 9 permite subir imágenes y ver en qué categoría entran.
 
