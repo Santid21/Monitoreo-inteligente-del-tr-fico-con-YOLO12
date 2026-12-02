@@ -7,58 +7,52 @@ Proyecto final · Visión Computacional con Deep Learning · Universidad Autóno
 
 ## Descripción
 
-**Monitoreo inteligente del tráfico con YOLO12** toma una imagen o un video de una cámara, detecta los vehículos con YOLO12, mide la ocupación real de la vía con una U-Net y clasifica el estado del tráfico en **Fluido**, **Moderado** o **Congestionado**. Con ese estado reparte el tiempo de verde de una intersección y levanta una alerta cuando la congestión persiste. Si no hay vehículos o la confianza es baja, marca **«requiere revisión»** en lugar de inventar un estado.
+Sistema que clasifica el estado del tráfico en **Fluido**, **Moderado** o **Congestionado** a partir de una imagen o un video, y lo usa para repartir el tiempo de verde de un semáforo y emitir alertas por congestión persistente. Si no hay vehículos o la confianza es baja, marca **«requiere revisión»** en lugar de inventar un estado.
 
-En lugar de clasificar píxeles directamente, el pipeline convierte cada imagen en variables con sentido físico y clasifica sobre ellas:
+**Cómo funciona:**
 
-1. **YOLO12** (`yolo12l` a 960 px, confianza 0.35) detecta autos, motos, buses y camiones.
-2. Con las detecciones se calculan: conteo de vehículos, PCE (equivalente de auto), cobertura de cajas y distancia entre vehículos.
-3. Una **U-Net** (profesor-estudiante, con pseudomáscaras de Mask R-CNN) mide la ocupación real de la vía.
-4. Un clasificador de **regresión logística** decide el estado y su confianza.
-5. El estado se usa para repartir el verde en un ciclo de 120 s y emitir alertas.
+1. **YOLO12** (`yolo12l` a 960 px) detecta los vehículos.
+2. De las detecciones salen variables con sentido físico: conteo, PCE (equivalente de auto), cobertura y distancia entre vehículos.
+3. Una **U-Net** mide la ocupación real de la vía.
+4. Una **regresión logística** decide el estado y su confianza.
 
-## Dataset
-
-El dataset tiene **692 imágenes** en tres clases: Fluido (283), Moderado (262) y Congestionado (147). Incluye fotos propias del equipo e imágenes libres de derechos (Unsplash y Wikipedia), con distintos ángulos, horas del día y tipos de vía.
-
-**Descargarlo:** [Dataset en Google Drive](https://drive.google.com/drive/folders/1XP1eai5JUqJllAMED-Op-HaGCkpagMed?usp=drive_link)
-
-La carpeta descargada debe quedar con una subcarpeta por clase (`Fluido`, `Moderado`, `Congestionado`).
-
-## Resultados (conjunto de prueba, evaluado una sola vez)
+## Resultados (conjunto de prueba)
 
 | Métrica | Valor |
 |---|---|
 | Exactitud del clasificador | 83.2 % (F1 macro 0.841) |
 | Errores graves (Fluido ↔ Congestionado) | 0.5 % |
 | Baseline BoVW + SVM (Laboratorio 1) | 71.6 % |
-| Robustez en 10 particiones | 82.9 ± 2.0 % frente a 71.3 ± 2.4 % |
 | Error del reparto de verde (2000 intersecciones simuladas) | 9.30 → 3.57 puntos (−61.6 %) |
 
-**Detectores comparados** (F1 macro en validación cruzada): YOLO12 0.858 (10.0 FPS), Faster R-CNN 0.836 (8.5 FPS), Mask R-CNN 0.845 (5.9 FPS). Las diferencias caen dentro de una desviación estándar, así que en exactitud son equivalentes; YOLO12 es el más rápido.
+YOLO12 (F1 0.858, 10 FPS) es equivalente en exactitud a Faster R-CNN (0.836) y Mask R-CNN (0.845), pero más rápido. La U-Net llega a IoU 0.699 y Dice 0.823 frente a pseudomáscaras de Mask R-CNN (métricas optimistas).
 
-**U-Net:** IoU 0.699 y Dice 0.823 frente a pseudomáscaras de Mask R-CNN. Son métricas optimistas, porque no hay máscaras manuales.
+## Dataset
+
+692 imágenes en tres clases: Fluido (283), Moderado (262) y Congestionado (147). Incluye fotos propias e imágenes libres de derechos (Unsplash y Wikipedia).
+
+**Descargarlo:** [Dataset en Google Drive](https://drive.google.com/drive/folders/1XP1eai5JUqJllAMED-Op-HaGCkpagMed?usp=drive_link)
 
 ## Contenido
 
-- `Proyecto_Final_YOLO12_Trafico_S7_v5.ipynb`: notebook completo (datos, preparación, experimentos, evaluación, simulación semafórica, video y prueba interactiva).
-- `modelos/`: clasificador (`modelo_trafico.joblib`) y U-Net (`unet_ocupacion.pt`) guardados por el notebook.
+- `Proyecto_Final_YOLO12_Trafico_S7_v5.ipynb`: notebook completo.
+- `modelos/`: clasificador (`modelo_trafico.joblib`) y U-Net (`unet_ocupacion.pt`).
 
-## Cómo ejecutarlo
+## Cómo ejecutar el notebook
 
 1. Abrir el notebook en Google Colab con GPU (T4).
-2. Descargar el dataset desde el enlace de la sección **Dataset** y ajustar la ruta en la sección 1 del notebook (carpeta con las imágenes por clase). El dataset no se incluye en este repositorio.
-3. Ejecutar las celdas en orden. Si Colab se reinicia, poner `RECUPERAR_DESDE_DRIVE = True` para recargar los modelos guardados sin reentrenar.
-4. La sección 9 permite subir imágenes y ver en qué categoría entran.
+2. Descargar el dataset y ajustar la ruta en la sección 1.
+3. Ejecutar las celdas en orden. Si Colab se reinicia, poner `RECUPERAR_DESDE_DRIVE = True`.
 
-## Limitaciones
+## Aplicativo de escritorio
 
-- Etiquetas por imagen, no por carril.
-- Sin tiempos de espera reales: el reparto de verde se evalúa con un proxy contra una demanda ideal supuesta.
-- Una foto da densidad, no velocidad.
+Aplicativo en Python con **[LIBRERÍA]** que muestra el estado del tráfico, la confianza, el número de vehículos y el verde recomendado.
 
-## Trabajo futuro
+**Descargarlo:** [Aplicativo de escritorio]([ENLACE_APLICATIVO])
 
-- Fine-tuning con vehículos locales (por ejemplo, buses del MIO).
-- Estimación de velocidad con seguimiento.
-- Despliegue en borde.
+**Ejecutarlo:** `pip install -r requirements.txt` y luego `python [ARCHIVO_PRINCIPAL].py`
+
+## Limitaciones y trabajo futuro
+
+- **Limitaciones:** etiquetas por imagen (no por carril), sin tiempos de espera reales y una foto da densidad, no velocidad.
+- **Trabajo futuro:** fine-tuning con vehículos locales (buses del MIO), estimación de velocidad con seguimiento y despliegue en borde.
