@@ -1,0 +1,10 @@
+salida del modelo,campo (tipo),bloque que la produce,cómo se ve,decisión o acción que alimenta,evidencia
+"Cajas de vehículos (x1, y1, x2, y2, confianza, clase)",detecciones[] · list[dict],03a · YOLO12 (`SistemaTrafico.detectar`),Rectángulos de color por clase sobre la imagen (panel ①),Verificación visual del conteo por el operador,6.5 pregunta 4; galería 5.4
+Conteo y equivalente en autos (PCE),"n_vehiculos · int, pce · float",04a · `extraer_features`,Texto del encabezado y del video,Entrada del clasificador y base del reparto de verde,4.1; 6.1; 6.3
+Cobertura de cajas y ocupación por píxeles,"cobertura · float, ocupacion · float",04a · `extraer_features` / 03b · U-Net,Máscara naranja (panel ②) y porcentaje,Mide cuánta vía está ocupada; *feature* de la representación YOLO12 + U-Net,4.4; 6.5 pregunta 4
+Probabilidades por estado,"probabilidades · dict[str, float]",04b · clasificador (`predict_proba`),Barras horizontales (panel ③),Base de la decisión y de la confianza,4.5; 5.1
+Estado y confianza,"estado · str|null, confianza · float",04b · clasificador + regla 04c,Título de la figura y banner del video,Define el verde (`VERDE_UNICO`) y la alerta,5.1; 6.1; 6.3
+Regla de revisión,"requiere_revision · bool, motivo_revision · str|null",04c · `analizar_a_json`,Mensaje de advertencia al usuario,Evita decidir con cero vehículos o confianza baja: envía el caso a revisión humana,6.5 simulación de fallas
+Verde recomendado,verde_recomendado_s · int|null,05 · `VERDE_UNICO` / `asignar_verde`,Texto 'Verde recomendado' y columna del CSV,Parametriza el semáforo (acceso aislado o reparto entre 4 accesos),6.1; 6.2; 6.3
+Alerta de congestión persistente (video),alerta · int (columna de registro_trafico.csv),05 · `procesar_video`,Texto 'ALERTA' en el video y marcadores en la línea de tiempo,Notifica al centro de control tras `ALERTA_N` mediciones seguidas,6.3
+Latencia,latencia_ms · float,Todo el pipeline 01→05,Campo del JSON y tabla de tiempos,Decide si el sistema sirve en tiempo casi real,6.0; 6.5 pregunta 2

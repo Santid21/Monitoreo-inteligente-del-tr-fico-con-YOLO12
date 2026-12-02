@@ -1,0 +1,11 @@
+customtkinter
+ultralytics
+torch
+torchvision
+opencv-python
+scikit-learn
+pandas
+numpy
+pillow
+pillow-heif
+joblib

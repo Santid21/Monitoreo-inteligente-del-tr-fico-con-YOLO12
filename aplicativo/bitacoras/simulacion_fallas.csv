@@ -1,0 +1,7 @@
+escenario,ok,estado,confianza,n_vehiculos,error_o_motivo,requiere_revision,mensaje_al_usuario,verde_recomendado_s
+Archivo de texto (.txt),False,,,,formato_no_soportado,True,"Formato no soportado. Use JPG, PNG, HEIC, WEBP o BMP.",
+Imagen corrupta (.jpg),False,,,,imagen_ilegible,True,No se pudo leer la imagen: el archivo puede estar dañado.,
+Imagen diminuta (20×20),False,,,,imagen_muy_pequena,True,La imagen es demasiado pequeña (lado menor < 64 px).,
+Imagen negra,False,,,,imagen_sin_contenido,True,La imagen no tiene contenido (es uniforme o está en negro).,
+Escena sin vehículos,True,,1.0,0.0,sin_vehiculos_detectados,True,No se detectó ningún vehículo: no se emite estado. Confirme que sea una vía y revise la imagen.,
+Caso más dudoso de la prueba (conf. 47%; umbral de revisión usado: 52%),True,Moderado,0.469,3.0,confianza_baja,True,Confianza baja: se sugiere revisión humana antes de actuar.,40.0

@@ -1,0 +1,18 @@
+{
+  "detector": "yolo12l @ 640",
+  "representacion": "YOLO12",
+  "algoritmo": "LogReg",
+  "conf": 0.35,
+  "accuracy": 0.8173,
+  "f1": 0.8314,
+  "error_ordinal": 0.1875,
+  "errores_graves": 0.0048,
+  "unet_iou": 0.67,
+  "unet_dice": 0.802,
+  "clases": [
+    "Fluido",
+    "Moderado",
+    "Congestionado"
+  ],
+  "fecha": "2026-11-27 19:44"
+}

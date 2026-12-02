@@ -1,0 +1,40 @@
+[project]
+name = "monitor-trafico"
+version = "1.0.0"
+description = "Monitoreo inteligente del estado del tráfico con YOLO12 y U-Net: de la detección de vehículos a la decisión semafórica"
+readme = "README.md"
+authors = [
+    { name = "Santiago Duque Valencia", email = "santiago.duque@uao.edu.co" },
+    { name = "Wilson Navia", email = "wilson.navia@uao.edu.co" },
+    { name = "Juan David Velasco", email = "juan_d.velasco@uao.edu.co" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "customtkinter>=5.2.2",
+    "ultralytics>=8.3.0",
+    "torch>=2.2.0",
+    "torchvision>=0.17.0",
+    "opencv-python>=4.9.0",
+    "scikit-learn>=1.4.0",
+    "pandas>=2.1.0",
+    "numpy>=1.26.0",
+    "pillow>=10.2.0",
+    "pillow-heif>=0.16.0",
+    "joblib>=1.3.2",
+    "lap>=0.5.12",
+]
+
+[project.scripts]
+app = "monitor_trafico.app:main"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.10.0",
+    "ipykernel>=6.29.0",
+    "reportlab>=5.1.0",
+    "pypdf>=7.2.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.6.0"]
+build-backend = "uv_build"

@@ -1,0 +1,17 @@
+representacion,clasificador,f1_cv,mejores_params,modelo,imgsz,conf
+YOLO12,LogReg,0.8609555710461184,{'clf__C': 1},yolo12l,640,0.35
+YOLO12 + U-Net,LogReg,0.8571466596015045,{'clf__C': 1},yolo12l,640,0.35
+YOLO12 + U-Net,MLP (red neuronal),0.854016390011221,"{'clf__alpha': 1.0, 'clf__hidden_layer_sizes': (32, 16)}",yolo12l,640,0.35
+YOLO12,MLP (red neuronal),0.8535683540854996,"{'clf__alpha': 0.1, 'clf__hidden_layer_sizes': (16,)}",yolo12l,640,0.35
+Fusión YOLO12+CNN,MLP (red neuronal),0.8471078839895622,"{'clf__alpha': 1.0, 'clf__hidden_layer_sizes': (32, 16)}",yolo12l,640,0.35
+YOLO12 + U-Net,RF,0.8450572367679254,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 300}",yolo12l,640,0.35
+YOLO12,RF,0.84399291964987,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 300}",yolo12l,640,0.35
+CNN ResNet18,MLP (red neuronal),0.8400367930364755,"{'clf__alpha': 10.0, 'clf__hidden_layer_sizes': (16,)}",yolo12l,640,0.35
+Fusión YOLO12+CNN,LogReg,0.839487888298756,{'clf__C': 0.1},yolo12l,640,0.35
+Fusión YOLO12+CNN,RF,0.8393362892121718,"{'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 300}",yolo12l,640,0.35
+CNN ResNet18,LogReg,0.8281186178302177,{'clf__C': 0.01},yolo12l,640,0.35
+YOLO12,Árbol,0.8218283762556677,"{'max_depth': 4, 'min_samples_leaf': 5}",yolo12l,640,0.35
+YOLO12 + U-Net,Árbol,0.8163448041232122,"{'max_depth': 4, 'min_samples_leaf': 3}",yolo12l,640,0.35
+CNN ResNet18,RF,0.8151031363523524,"{'max_depth': None, 'min_samples_leaf': 2, 'n_estimators': 300}",yolo12l,640,0.35
+Fusión YOLO12+CNN,Árbol,0.7733746374024838,"{'max_depth': 3, 'min_samples_leaf': 5}",yolo12l,640,0.35
+CNN ResNet18,Árbol,0.6943929201296876,"{'max_depth': 4, 'min_samples_leaf': 5}",yolo12l,640,0.35
